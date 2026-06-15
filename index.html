@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Alert</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🌤 Weather Alert</h2>
+            <p>Stay Ahead. Stay Safe.</p>
+        </div>
+
+        <ul class="menu">
+            <li class="active" onclick="setMenu(this, 'dashboard')">
+                <span class="menu-icon">📊</span>
+                <span>Dashboard</span>
+            </li>
+            <li onclick="setMenu(this, 'weather')">
+                <span class="menu-icon">🌡️</span>
+                <span>Weather Now</span>
+            </li>
+            <li onclick="setMenu(this, 'hourly')">
+                <span class="menu-icon">⏰</span>
+                <span>Hourly Forecast</span>
+            </li>
+            <li onclick="setMenu(this, 'daily')">
+                <span class="menu-icon">📅</span>
+                <span>Daily Forecast</span>
+            </li>
+            <li onclick="setMenu(this, 'alerts')">
+                <span class="menu-icon">⚠️</span>
+                <span>Alerts</span>
+                <span class="menu-badge">3</span>
+            </li>
+            <li onclick="setMenu(this, 'maps')">
+                <span class="menu-icon">🗺️</span>
+                <span>Maps</span>
+            </li>
+            <li onclick="setMenu(this, 'airquality')">
+                <span class="menu-icon">💨</span>
+                <span>Air Quality</span>
+            </li>
+            <li onclick="setMenu(this, 'locations')">
+                <span class="menu-icon">📍</span>
+                <span>Saved Locations</span>
+            </li>
+            <li onclick="setMenu(this, 'settings')">
+                <span class="menu-icon">⚙️</span>
+                <span>Settings</span>
+            </li>
+            <li onclick="setMenu(this, 'help')">
+                <span class="menu-icon">❓</span>
+                <span>Help & Support</span>
+            </li>
+        </ul>
+
+        <button class="notif-btn" id="notifBtn">
+            Enable Notifications
+        </button>
+
+        <p id="notifText" class="notif-text">Notifications Disabled</p>
+
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <input id="searchInput" type="text" placeholder="Search location...">
+            <button onclick="search()">Search</button>
+
+            <div class="location" id="locationText">
+                📍 Cebu City, Philippines
+            </div>
+
+            <div class="profile-section">
+                <span class="notif-icon">🔔</span>
+                <span class="notif-count">3</span>
+                <div class="profile">
+                    <div class="profile-avatar">BS</div>
+                    <div class="profile-info">
+                        <p class="profile-name">Bagnet Sell</p>
+                        <p class="profile-role">Member</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <p class="hero-date" id="heroDate">May 20, 2024 - 10:30 AM</p>
+            <h1 id="city">Cebu City, Philippines</h1>
+
+            <div class="hero-content">
+                <div class="temp" id="temp">27°C</div>
+                <p id="status">Light Rain</p>
+            </div>
+
+            <div class="alert-box">
+                <span class="alert-icon">⚠</span>
+                <div class="alert-text">
+                    <p class="alert-title">Heavy rain expected in 1 hour</p>
+                    <p class="alert-desc">Stay indoors and avoid unnecessary travel</p>
+                </div>
+                <button onclick="alertNow()" class="alert-view-btn">View Alert</button>
+            </div>
+
+        </section>
+
+<!-- DASHBOARD SECTION -->
+        <div id="dashboard" class="content-section active">
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <p class="hero-date" id="heroDate">May 20, 2024 - 10:30 AM</p>
+                <h1 id="city">Cebu City, Philippines</h1>
+
+                <div class="hero-content">
+                    <div class="temp" id="temp">27°C</div>
+                    <p id="status">Light Rain</p>
+                </div>
+
+                <div class="alert-box">
+                    <span class="alert-icon">⚠</span>
+                    <div class="alert-text">
+                        <p class="alert-title">Heavy rain expected in 1 hour</p>
+                        <p class="alert-desc">Stay indoors and avoid unnecessary travel</p>
+                    </div>
+                    <button onclick="alertNow()" class="alert-view-btn">View Alert</button>
+                </div>
+
+            </section>
+
+            <!-- HOURLY -->
+            <section class="card">
+
+                <div class="card-header">
+                    <h2>Hourly Forecast</h2>
+                    <a href="#" class="view-link">View Full Hourly</a>
+                </div>
+
+                <div class="hours">
+
+                    <div onclick="setTemp(this,27)" class="hour active">
+                        <p>Now</p>
+                        <span class="hour-icon">⛅</span>
+                        <p class="hour-temp">27°C</p>
+                        <p class="hour-percent">58%</p>
+                    </div>
+                    <div onclick="setTemp(this,26)" class="hour">
+                        <p>11 AM</p>
+                        <span class="hour-icon">⛅</span>
+                        <p class="hour-temp">26°C</p>
+                        <p class="hour-percent">60%</p>
+                    </div>
+                    <div onclick="setTemp(this,26)" class="hour">
+                        <p>12 PM</p>
+                        <span class="hour-icon">☁</span>
+                        <p class="hour-temp">26°C</p>
+                        <p class="hour-percent">70%</p>
+                    </div>
+                    <div onclick="setTemp(this,27)" class="hour">
+                        <p>1 PM</p>
+                        <span class="hour-icon">☁</span>
+                        <p class="hour-temp">27°C</p>
+                        <p class="hour-percent">75%</p>
+                    </div>
+                    <div onclick="setTemp(this,28)" class="hour">
+                        <p>2 PM</p>
+                        <span class="hour-icon">🌤</span>
+                        <p class="hour-temp">28°C</p>
+                        <p class="hour-percent">40%</p>
+                    </div>
+                    <div onclick="setTemp(this,29)" class="hour">
+                        <p>3 PM</p>
+                        <span class="hour-icon">🌤</span>
+                        <p class="hour-temp">29°C</p>
+                        <p class="hour-percent">38%</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 7-DAY FORECAST -->
+            <section class="card">
+
+                <div class="card-header">
+                    <h2>7-Day Forecast</h2>
+                    <a href="#" class="view-link">View Full Forecast</a>
+                </div>
+
+                <div class="forecast-7day">
+                    <div class="forecast-day">
+                        <p>Today</p>
+                        <span class="day-icon">🌧</span>
+                        <p class="day-high">29°</p>
+                        <p class="day-low">24°</p>
+                    </div>
+                    <div class="forecast-day">
+                        <p>Tue</p>
+                        <span class="day-icon">⛅</span>
+                        <p class="day-high">32°</p>
+                        <p class="day-low">25°</p>
+                    </div>
+                    <div class="forecast-day">
+                        <p>Wed</p>
+                        <span class="day-icon">🌧</span>
+                        <p class="day-high">31°</p>
+                        <p class="day-low">24°</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- WEATHER NOW SECTION -->
+        <div id="weather" class="content-section">
+
+            <section class="card">
+                <h2>Current Weather Details</h2>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <p class="detail-label">Temperature</p>
+                        <p class="detail-value">27°C</p>
+                        <p class="detail-desc">Feels like 29°C</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Condition</p>
+                        <p class="detail-value">Light Rain</p>
+                        <p class="detail-desc">Scattered showers</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Wind Speed</p>
+                        <p class="detail-value">14 km/h</p>
+                        <p class="detail-desc">Northeast direction</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Humidity</p>
+                        <p class="detail-value">85%</p>
+                        <p class="detail-desc">High moisture</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Pressure</p>
+                        <p class="detail-value">1012 hPa</p>
+                        <p class="detail-desc">Normal</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Visibility</p>
+                        <p class="detail-value">8 km</p>
+                        <p class="detail-desc">Moderate</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- HOURLY FORECAST SECTION -->
+        <div id="hourly" class="content-section">
+
+            <section class="card">
+                <h2>Detailed Hourly Forecast</h2>
+                
+                <div class="hourly-detailed">
+                    <div class="hourly-item">
+                        <p class="hourly-time">Now</p>
+                        <span class="hourly-icon">⛅</span>
+                        <p class="hourly-temp">27°C</p>
+                        <p class="hourly-wind">Wind: 14 km/h</p>
+                        <p class="hourly-humidity">Humidity: 58%</p>
+                    </div>
+                    <div class="hourly-item">
+                        <p class="hourly-time">11 AM</p>
+                        <span class="hourly-icon">⛅</span>
+                        <p class="hourly-temp">26°C</p>
+                        <p class="hourly-wind">Wind: 12 km/h</p>
+                        <p class="hourly-humidity">Humidity: 60%</p>
+                    </div>
+                    <div class="hourly-item">
+                        <p class="hourly-time">12 PM</p>
+                        <span class="hourly-icon">☁</span>
+                        <p class="hourly-temp">26°C</p>
+                        <p class="hourly-wind">Wind: 15 km/h</p>
+                        <p class="hourly-humidity">Humidity: 70%</p>
+                    </div>
+                    <div class="hourly-item">
+                        <p class="hourly-time">1 PM</p>
+                        <span class="hourly-icon">☁</span>
+                        <p class="hourly-temp">27°C</p>
+                        <p class="hourly-wind">Wind: 16 km/h</p>
+                        <p class="hourly-humidity">Humidity: 75%</p>
+                    </div>
+                    <div class="hourly-item">
+                        <p class="hourly-time">2 PM</p>
+                        <span class="hourly-icon">🌤</span>
+                        <p class="hourly-temp">28°C</p>
+                        <p class="hourly-wind">Wind: 10 km/h</p>
+                        <p class="hourly-humidity">Humidity: 40%</p>
+                    </div>
+                    <div class="hourly-item">
+                        <p class="hourly-time">3 PM</p>
+                        <span class="hourly-icon">🌤</span>
+                        <p class="hourly-temp">29°C</p>
+                        <p class="hourly-wind">Wind: 8 km/h</p>
+                        <p class="hourly-humidity">Humidity: 38%</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- DAILY FORECAST SECTION -->
+        <div id="daily" class="content-section">
+
+            <section class="card">
+                <h2>7-Day Forecast</h2>
+                
+                <div class="daily-detailed">
+                    <div class="daily-item">
+                        <p class="daily-day">Today</p>
+                        <span class="daily-icon">🌧</span>
+                        <div class="daily-temps">
+                            <p class="daily-high">High: 29°C</p>
+                            <p class="daily-low">Low: 24°C</p>
+                        </div>
+                        <p class="daily-desc">Light rain expected</p>
+                    </div>
+                    <div class="daily-item">
+                        <p class="daily-day">Tuesday</p>
+                        <span class="daily-icon">⛅</span>
+                        <div class="daily-temps">
+                            <p class="daily-high">High: 32°C</p>
+                            <p class="daily-low">Low: 25°C</p>
+                        </div>
+                        <p class="daily-desc">Partly cloudy</p>
+                    </div>
+                    <div class="daily-item">
+                        <p class="daily-day">Wednesday</p>
+                        <span class="daily-icon">🌧</span>
+                        <div class="daily-temps">
+                            <p class="daily-high">High: 31°C</p>
+                            <p class="daily-low">Low: 24°C</p>
+                        </div>
+                        <p class="daily-desc">Scattered showers</p>
+                    </div>
+                    <div class="daily-item">
+                        <p class="daily-day">Thursday</p>
+                        <span class="daily-icon">☀️</span>
+                        <div class="daily-temps">
+                            <p class="daily-high">High: 33°C</p>
+                            <p class="daily-low">Low: 26°C</p>
+                        </div>
+                        <p class="daily-desc">Sunny and hot</p>
+                    </div>
+                    <div class="daily-item">
+                        <p class="daily-day">Friday</p>
+                        <span class="daily-icon">⛅</span>
+                        <div class="daily-temps">
+                            <p class="daily-high">High: 31°C</p>
+                            <p class="daily-low">25°C</p>
+                        </div>
+                        <p class="daily-desc">Mostly sunny</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ALERTS SECTION -->
+        <div id="alerts" class="content-section">
+
+            <section class="card">
+                <h2>Weather Alerts</h2>
+                
+                <div class="alerts-list">
+                    <div class="alert-card alert-critical">
+                        <span class="alert-status-icon">🔴</span>
+                        <div class="alert-card-content">
+                            <h3>Heavy Rain Warning</h3>
+                            <p>Cebu City, Philippines</p>
+                            <p class="alert-time">Expected to start in 1 hour</p>
+                            <p class="alert-date">May 20, 2024 - 11:30 AM</p>
+                            <button class="alert-action-btn">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-card alert-warning">
+                        <span class="alert-status-icon">🟠</span>
+                        <div class="alert-card-content">
+                            <h3>Extreme Heat Advisory</h3>
+                            <p>Surrounding areas</p>
+                            <p class="alert-time">Expected next week</p>
+                            <p class="alert-date">May 21, 2024 - 3:00 PM</p>
+                            <button class="alert-action-btn">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card alert-info">
+                        <span class="alert-status-icon">🟡</span>
+                        <div class="alert-card-content">
+                            <h3>Wind Advisory</h3>
+                            <p>Coastal regions</p>
+                            <p class="alert-time">Moderate winds expected</p>
+                            <p class="alert-date">May 20, 2024 - 2:00 PM</p>
+                            <button class="alert-action-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- MAPS SECTION -->
+        <div id="maps" class="content-section">
+
+            <section class="card">
+                <h2>Weather Map</h2>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ Interactive Weather Map
+                        <p>Cebu City, Philippines</p>
+                        <p style="font-size: 12px; opacity: 0.8;">Rain coverage: 65%</p>
+                        <p style="font-size: 12px; opacity: 0.8;">Temperature gradient visible</p>
+                    </div>
+                </div>
+
+                <div class="map-controls">
+                    <button class="map-btn active">Rain</button>
+                    <button class="map-btn">Temperature</button>
+                    <button class="map-btn">Wind</button>
+                    <button class="map-btn">Clouds</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- AIR QUALITY SECTION -->
+        <div id="airquality" class="content-section">
+
+            <section class="card">
+                <h2>Air Quality Index</h2>
+                
+                <div class="aqi-main">
+                    <div class="aqi-score">
+                        <div class="aqi-circle">72</div>
+                        <p class="aqi-level">Moderate</p>
+                    </div>
+
+                    <div class="aqi-details">
+                        <div class="pollutant">
+                            <p class="pollutant-name">PM2.5</p>
+                            <p class="pollutant-value">35 µg/m³</p>
+                            <p class="pollutant-status">Moderate</p>
+                        </div>
+                        <div class="pollutant">
+                            <p class="pollutant-name">PM10</p>
+                            <p class="pollutant-value">45 µg/m³</p>
+                            <p class="pollutant-status">Moderate</p>
+                        </div>
+                        <div class="pollutant">
+                            <p class="pollutant-name">NO2</p>
+                            <p class="pollutant-value">28 ppb</p>
+                            <p class="pollutant-status">Good</p>
+                        </div>
+                        <div class="pollutant">
+                            <p class="pollutant-name">O3</p>
+                            <p class="pollutant-value">50 ppb</p>
+                            <p class="pollutant-status">Moderate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="color: white; font-size: 12px; margin-top: 15px; opacity: 0.8;">💡 Tip: Wear a mask if you have respiratory issues</p>
+            </section>
+
+        </div>
+
+        <!-- SAVED LOCATIONS SECTION -->
+        <div id="locations" class="content-section">
+
+            <section class="card">
+                <h2>Saved Locations</h2>
+                
+                <div class="locations-list">
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Cebu City</h3>
+                            <button class="btn-remove">✕</button>
+                        </div>
+                        <p class="location-current">Current: 27°C, Light Rain</p>
+                        <div class="location-details">
+                            <span>🌡️ High: 29°C</span>
+                            <span>❄️ Low: 24°C</span>
+                            <span>💨 Wind: 14 km/h</span>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Manila</h3>
+                            <button class="btn-remove">✕</button>
+                        </div>
+                        <p class="location-current">Current: 28°C, Sunny</p>
+                        <div class="location-details">
+                            <span>🌡️ High: 32°C</span>
+                            <span>❄️ Low: 25°C</span>
+                            <span>💨 Wind: 10 km/h</span>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Davao</h3>
+                            <button class="btn-remove">✕</button>
+                        </div>
+                        <p class="location-current">Current: 26°C, Cloudy</p>
+                        <div class="location-details">
+                            <span>🌡️ High: 31°C</span>
+                            <span>❄️ Low: 23°C</span>
+                            <span>💨 Wind: 12 km/h</span>
+                        </div>
+                    </div>
+
+                    <button class="add-location-btn">+ Add New Location</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SETTINGS SECTION -->
+        <div id="settings" class="content-section">
+
+            <section class="card">
+                <h2>Settings</h2>
+                
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <p class="setting-name">Temperature Unit</p>
+                            <p class="setting-desc">Choose between Celsius or Fahrenheit</p>
+                        </div>
+                        <select class="setting-select">
+                            <option>Celsius (°C)</option>
+                            <option>Fahrenheit (°F)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <p class="setting-name">Wind Speed Unit</p>
+                            <p class="setting-desc">Select your preferred unit</p>
+                        </div>
+                        <select class="setting-select">
+                            <option>km/h</option>
+                            <option>m/s</option>
+                            <option>mph</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <p class="setting-name">Notifications</p>
+                            <p class="setting-desc">Receive weather alerts</p>
+                        </div>
+                        <input type="checkbox" class="setting-toggle" checked>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <p class="setting-name">Dark Mode</p>
+                            <p class="setting-desc">Enable dark theme</p>
+                        </div>
+                        <input type="checkbox" class="setting-toggle">
+                    </div>
+
+                    <button class="settings-save-btn">Save Changes</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- HELP & SUPPORT SECTION -->
+        <div id="help" class="content-section">
+
+            <section class="card">
+                <h2>Help & Support</h2>
+                
+                <div class="help-content">
+                    <div class="help-item">
+                        <h3>❓ FAQ</h3>
+                        <p>Find answers to common questions about using Weather Alert.</p>
+                        <ul>
+                            <li>How do I change my location?</li>
+                            <li>How do I enable notifications?</li>
+                            <li>What do the weather icons mean?</li>
+                            <li>How accurate are the forecasts?</li>
+                        </ul>
+                    </div>
+
+                    <div class="help-item">
+                        <h3>📧 Contact Us</h3>
+                        <p>Need help? Get in touch with our support team.</p>
+                        <p>Email: support@weatheralert.com</p>
+                        <p>Phone: +1 (555) 123-4567</p>
+                        <button class="contact-btn">Send Feedback</button>
+                    </div>
+
+                    <div class="help-item">
+                        <h3>ℹ️ About</h3>
+                        <p>Weather Alert v1.0.0</p>
+                        <p>© 2024 Weather Alert. All rights reserved.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+
+        <!-- WEATHER SUMMARY -->
+        <div class="weather-summary">
+            <div class="summary-header">
+                <h3>Weather Summary</h3>
+                <a href="#" class="view-link">View Details</a>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">☀️</span>
+                <span class="summary-label">UV Index</span>
+                <span class="summary-value">Moderate (5)</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">💨</span>
+                <span class="summary-label">Wind</span>
+                <span class="summary-value">14 km/h NE</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">🔽</span>
+                <span class="summary-label">Pressure</span>
+                <span class="summary-value">1012 hPa</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">💧</span>
+                <span class="summary-label">Humidity</span>
+                <span class="summary-value">85%</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">💧</span>
+                <span class="summary-label">Dew Point</span>
+                <span class="summary-value">24°C</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">🌅</span>
+                <span class="summary-label">Sunrise</span>
+                <span class="summary-value">5:28 AM</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="summary-icon">🌇</span>
+                <span class="summary-label">Sunset</span>
+                <span class="summary-value">6:24 PM</span>
+            </div>
+        </div>
+
+        <!-- ACTIVE ALERTS -->
+        <div class="active-alerts">
+            <div class="alerts-header">
+                <h3>Active Alerts</h3>
+                <a href="#" class="view-link">View All</a>
+            </div>
+
+            <div class="alert-item">
+                <span class="alert-status">🔴</span>
+                <div class="alert-content">
+                    <p class="alert-item-title">Heavy Rain Warning</p>
+                    <p class="alert-item-location">Cebu City, Philippines</p>
+                    <p class="alert-item-time">Expected to start in 1 hour</p>
+                    <p class="alert-item-date">May 20, 2024 - 11:30 AM</p>
+                </div>
+            </div>
+
+            <div class="alert-item">
+                <span class="alert-status">🟠</span>
+                <div class="alert-content">
+                    <p class="alert-item-title">Extreme Heat Advisory</p>
+                    <p class="alert-item-date">May 21, 2024 - 3:00 PM</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+</div>
+
+<script>
+function setMenu(el, section) {
+    document.querySelectorAll(".menu li").forEach(i => i.classList.remove("active"));
+    el.classList.add("active");
+    
+    // Hide all content sections
+    document.querySelectorAll(".content-section").forEach(s => s.classList.remove("active"));
+    
+    // Show the selected section
+    if(section) {
+        document.getElementById(section).classList.add("active");
+    }
+}
+
+function search() {
+    let val = document.getElementById("searchInput").value;
+    if(val.trim() !== "") {
+        document.getElementById("locationText").innerText = "📍 " + val;
+        document.getElementById("city").innerText = val;
+    }
+}
+
+function alertNow() {
+    alert("⚠ Heavy rain expected. Stay safe!");
+}
+
+function setTemp(el, temp) {
+    document.querySelectorAll(".hour").forEach(h => h.classList.remove("active"));
+    el.classList.add("active");
+
+    document.getElementById("temp").innerText = temp + "°C";
+}
+
+document.getElementById("notifBtn").addEventListener("click", function() {
+    document.getElementById("notifText").innerText = "Notifications Enabled ✔";
+    this.innerText = "Enabled";
+    this.disabled = true;
+});
+</script>
+
+</body>
+</html>
